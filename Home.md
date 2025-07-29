@@ -1,1 +1,1 @@
-Welcome to the sklaffkom-1.32 wiki!
+Tillfällig wiki tills mina texter hittat en bättre plats
