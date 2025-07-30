@@ -135,7 +135,7 @@ FreeBSD
 	  
 	  /usr/local/news/bin/./pullnews -k50
  
- -k50 anger vi för att vi vill att pullnews ska spara config-filen efter var 50'e artikel har lästs in. Pullnews kommer själv skriva i denna fil och ange datum senaste kollen efter nya inlägg gjorders, samt hur många artiklar som redan lästs in. Utan parametern -k10 skriver pullnews i filen efter att sessionen avslutats, och av erfarenhet vet jag att om nåt börjar strula kan pullnews råka radera hela config-filen och då får man börja om ifrån början - jobbigt med grupper som har tusentals artiklar ;).
+ -k50 anger vi för att vi vill att pullnews ska spara config-filen efter var 50'e artikel har lästs in. Pullnews kommer själv skriva i denna fil och ange datum senaste kollen efter nya inlägg gjorders, samt hur många artiklar som redan lästs in. Utan parametern -k50 skriver pullnews i filen efter att sessionen avslutats, och av erfarenhet vet jag att om nåt börjar strula kan pullnews råka radera hela config-filen och då får man börja om ifrån början - jobbigt med grupper som har tusentals artiklar ;).
 
 Om vi gjort allt rätt ska programmet nu ladda hem samtliga artiklar i den aktuella gruppen, och förutsatt att artiklarna inte är äldre än den "cutoff" vi ställt in i inn.conf så kommer inn även lägga in artiklarna i sin databas.  
     
