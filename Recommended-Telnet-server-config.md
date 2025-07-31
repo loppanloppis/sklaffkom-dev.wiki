@@ -72,3 +72,10 @@ We can now do a local test :
 If it shows your banner and asks you to login, we're good to go!
 
 To allow for connections from the outside, don't forget to open up port 23 in your firewall.
+
+Further configuration for Sklaffkom are already described in the excellent installation wiki :
+	https://github.com/joacimmelin/sklaffkom-1.32/wiki/Install-Instructions
+
+Step 10, 11 and 20 in particular.
+
+Cheers
