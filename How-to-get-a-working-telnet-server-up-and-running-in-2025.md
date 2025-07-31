@@ -73,6 +73,37 @@ If it shows your banner and asks you to login, we're good to go!
 
 To allow for connections from the outside, don't forget to open up port 23 in your firewall.
 
+If your purpose is to run a bbs of any kind I recommend you to create an empty file called ".hushlogin" and put in each user's home directory, easily achieved this way on Debian and FreeBSD :
+
+	sudo -u <username> touch /home/<username>/.hushlogin
+
+On Debian and probably most Linux flavours, this will make login completely silent (no more "Welcome to... after login).
+
+FreeBSD might still run the "fortune" program just after login, because it's being called in each users' ~/.profile and ~/.login file. The quickest way to get rid of it is to just make the binary non-executable :
+
+FreeBSD : 
+	
+	sudo chmod a-x /usr/bin/fortune
+ 
+Fortunately Linux users are unaffected by this plague, as far as I know.
+
+Regardless of why you setup a telnet-server you probably don't want your users to login straight into your default shell, as in the case with sklaffkom we have to add 2 new lines to /etc/shells :
+
+	sudo nano /etc/shells
+
+Add /usr/local/bin/sklaffkom and /user/local/bin/sklaffacct like so :
+
+
+The quickest way to change a user's shell :
+
+Debian
+
+FreeBSD
+
+	pw usermod <username> -s /usr/local/bin/bash
+
+
+
 Further configuration for Sklaffkom are already described in the excellent installation wiki :
 	https://github.com/joacimmelin/sklaffkom-1.32/wiki/Install-Instructions
 
