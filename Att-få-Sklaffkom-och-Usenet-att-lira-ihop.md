@@ -143,7 +143,8 @@ Pullnews ger rätt mycket info som det är, men vill man debugga kan man även a
 
 Nu ska det finnas ett gäng artiklar i din "NEWS_SPOOL", vanligtvis /var/spool/news/articles.
 
-Då ska vi äntligen skapa motsvarande möte inne i sklaffkom.
+Då ska vi äntligen skapa motsvarande möte inne i sklaffkom. 
+**Mötets namn måste vara identiskt med newsgruppen i fråga.**
 
 	(Se) tiden - skapa m|te comp.bbs.misc
 	  
@@ -154,7 +155,7 @@ Då ska vi äntligen skapa motsvarande möte inne i sklaffkom.
 	Du är nu medlem i comp.bbs.misc.
 	 
 
-Var noga med att ange att det är ett "news"-möte :).
+Var också noga med att ange att det är ett "news"-möte :).
 
 Så går vi ur sklaffkom och kör newstoss som användaren sklaff :
 
