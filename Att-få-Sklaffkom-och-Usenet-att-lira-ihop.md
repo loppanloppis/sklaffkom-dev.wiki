@@ -117,9 +117,9 @@ nano ~/pullnews.marks
 
 Du kan klistra in följande som exempel. Vi väljer blueworldhosting just nu eftersom dom är helt öppna för läsning.
 
-	\#Format: (date is epoch seconds)
-	\#hostname[:port][_tlsmode] [username password]
-	\#     group date high
+	#Format: (date is epoch seconds)
+	#hostname[:port][_tlsmode] [username password]
+	#     group date high
 	news.blueworldhosting.com
         comp.bbs.misc
                
@@ -165,9 +165,11 @@ Så går vi ur sklaffkom och kör newstoss som användaren sklaff :
  
 Jag har personligen gjort newstoss väldigt "verbose", så om den inte hittar allt den behöver kommer den att tala om det ;). Men förhoppningsvis går allting bra och artiklarna ligger nu inne i sklaffkom i aktuellt möte. Ett tips är att slå av flaggan "Header" innan du börjar botanisera bland alla artiklar som finns på Usenet.
 
-Observera att eftersom vi (ännu) inte satt upp en fullt fungerande news-server så laddas inga artiklar hem automatiskt, utan du behöver regelbundet köra "pullnews" och sedan "newstoss", och det går ju utmärkt att göra via cron.
+Observera att eftersom vi (ännu) inte satt upp en fullt fungerande usenet-server så laddas inga artiklar hem automatiskt, utan du behöver regelbundet köra "pullnews" och sedan "newstoss", och det går ju utmärkt att göra via cron.
 
-När jag fått igång en riktigt news-server planerar jag att uppdatera denna artikel.
+Sklaffkom nöjer sig så långt, men varför inte ta det hela ett steg till och göra en äkta usenet-server. Härifrån skriver jag samtidigt som jag experimenterar, så förvänta er inte för mycket bara :D.
+
+. . .
 
 Bästa
 
