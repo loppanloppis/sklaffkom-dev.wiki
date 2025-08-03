@@ -4,9 +4,9 @@ Debian :
 
 	sudo apt install inn2
 
-FreeBSD :  
+FreeBSD (som root) :  
 
-	sudo pkg install inn.2.7.3
+	pkg install inn-2.7.3
 
 Var programmet hamnar skiljer sig tyvärr drastiskt mellan de två. FreeBSD håller sig, som väntat, "True to the original" medans Debian har hittat på helt nya sökvägar. Det här slipper du om du bygger själv, men personligen fick jag något strul med Perl jag inte orkade gräva vidare i, så vi får ta det för vad det är.
 
@@ -30,9 +30,9 @@ Debian :
   
   	sudo nano /etc/news/inn.conf
   
-FreeBSD :
+FreeBSD (som root) :
 
-	sudo nano /usr/local/news/etc/inn.conf
+	nano /usr/local/news/etc/inn.conf
 
 Till att börja med kollar vi dessa :    
   
@@ -75,9 +75,9 @@ Om den inte är igång, kör :
   	
 ... och hoppas på det bästa.
 
-I FreeBSD :
+I FreeBSD (som root) :
 
-	sudo -u news /usr/local/news/bin/./innd	
+	su news -c /usr/local/news/bin/rc.news	
 
 innd startar i bakgrunden och ger som default inten som helst ouput, så sålänge den inte klagar får vi anta att det gick bra.
  
