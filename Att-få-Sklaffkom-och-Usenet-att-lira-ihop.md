@@ -104,7 +104,7 @@ Debian
 
 FreeBSD
 
-	sudo -u news /usr/local/news/bin/./ctlinnd newgroup comp.bbs.misc
+	su news -c "/usr/local/news/bin/./ctlinnd newgroup comp.bbs.misc"
 	
 Förutsatt att servern startats korrekt ska du få ett "OK" från programmet.
 
