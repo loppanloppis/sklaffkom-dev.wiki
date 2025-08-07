@@ -65,7 +65,14 @@ domain:                         sklaff.dev
 server:                      sklaff.dev
 
 
+Crucial settings in sklaff.h :
 
+/* Allow news postings in news-conferences */
+ #define POSTING_OK 
+/* Machine name for news postings */
+#define MACHINE_NAME    "sklaff.dev"
+
+#define NEWSPRGM        "/usr/bin/inews -h" /*-h needed!  */
 
 I think we should restart the server now :
 
