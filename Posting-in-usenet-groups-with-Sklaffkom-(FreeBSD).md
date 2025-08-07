@@ -50,6 +50,23 @@ access "localhost" {
 
 
 
+
+
+Important settings in inn.conf : 
+su news -c "nano /usr/local/news/etc/inn.conf"
+
+pathhost:                    newssklaff.dev
+pathnews:                    /usr/local/news
+
+runasuser:                      news
+runasgroup:                     news
+domain:                         sklaff.dev
+
+server:                      sklaff.dev
+
+
+
+
 I think we should restart the server now :
 
 `su news -c "/usr/local/news/bin/ctlinnd xexec innd"`
