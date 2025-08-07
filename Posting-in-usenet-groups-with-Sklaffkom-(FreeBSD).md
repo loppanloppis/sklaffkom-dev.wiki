@@ -12,8 +12,8 @@ To enable public access we must configure an authentication mechanism - we will 
 
 We create two new newsgroups :
 
-`su news -c "/usr/local/news/bin/./ctlinnd newgroup sklaff.swe.bbs"`
-`su news -c "/usr/local/news/bin/./ctlinnd newgroup sklaff.swe.amiga"`
+su news -c "/usr/local/news/bin/./ctlinnd newgroup sklaff.swe.bbs"
+su news -c "/usr/local/news/bin/./ctlinnd newgroup sklaff.swe.amiga"
 
 We also want to add a description to these :
 
