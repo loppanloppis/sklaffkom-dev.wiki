@@ -36,15 +36,18 @@ Edit readers.conf accordingly :
 
 su news -c "nano /usr/local/news/etc/readers.conf"
 
-`auth "localhost" {`
-    `hosts: "localhost, 127.0.0.1, ::1, stdin"`
-    `default: "<localhost>"`
-`}`
+auth "localhost" {
+    hosts: "localhost, 127.0.0.1, ::1, stdin"
+    default: "<localhost>"
+}
 
-`auth "localhost" {`
-    `hosts: "localhost, 127.0.0.1, ::1, stdin"`
-    `default: "<localhost>"`
-`}`
+access "localhost" {
+    users: "<localhost>"
+    newsgroups: "sklaff.swe.*"
+    access: RPA
+    addcanlockuser: none
+}
+
 
 
 I think we should restart the server now :
