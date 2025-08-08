@@ -51,7 +51,7 @@ su news -c "nano /usr/local/news/etc/readers.conf" :
 Important settings in inn.conf : 
 su news -c "nano /usr/local/news/etc/inn.conf"
 
-	pathhost:                    newssklaff.dev
+	pathhost:                    news.sklaff.dev
 	pathnews:                    /usr/local/news
 	- - -
 	runasuser:                   news
