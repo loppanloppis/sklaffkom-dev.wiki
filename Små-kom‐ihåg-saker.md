@@ -27,4 +27,14 @@ sudo nano /etc/passwd :
 
 
 
-Sklaffadm purge i möten måste köras som root? Siffran uppdateras ej i "Lista möten" (men stämmer när man går in i mötet)
+Den här gamla todo ska väl betas av också ;)
+* The help files are somewhat out of date.
+
+* I am not sure the English version is accurate.
+
+* A better way for reporting survey results
+
+* Text when survey is removed     ???????????
+
+* Do something about !quote and sendbatch
+  (gives raw format for surveys)
