@@ -1,4 +1,4 @@
-Din konfig (jag behöver motsvarande uppgifter ifrån dig!)
+Din konfig - och jag behöver motsvarande info från dig så jag kan konfigurera anslutningen till dig härifrån :).
 
 su news -c /usr/local/news/etc/incoming.conf
 
