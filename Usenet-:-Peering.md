@@ -44,7 +44,7 @@ su news -c "/usr/local/bin/nano /usr/local/news/newsgroups
 	swnet.sklaff.linux      Linux-disksussioner
 	swnet.sklaff.freebsd    Snack om FreeBSD
 	swenet.sklaff.sklaffkom Rörande utvecklingen av bbs-programmet SklaffKOM
-	swenet.sklaff.test	   Här är det fritt fram att skriva som test
+	swenet.sklaff.test	    Här går det bra att testa saker hej vilt
 
 
 Grupperna ovan ska då synka mellan din och min server utan någon mer åtgärd. Tror jag. OBS bara nya inlägg skickas - vill man ha äldre artiklar också sparade hos sig så är det fortfarande pullnews som gäller.
