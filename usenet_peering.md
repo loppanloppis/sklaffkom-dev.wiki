@@ -1,4 +1,4 @@
-Din konfig - och jag behöver motsvarande info från dig så jag kan konfigurera anslutningen till dig härifrån :).
+OBS detta är hur *du* behöver konfigurera incoming.conf, infeed.conf och newsfeeds - och jag behöver motsvarande info från dig så jag kan konfigurera mitt på samma sätt (fast med adressen till dig) :).
 
 su news -c /usr/local/news/etc/incoming.conf
 
