@@ -31,7 +31,7 @@ Vi skapar ett par gemensamma grupper :
 	su news -c "/usr/local/news/bin/./ctlinnd newgroup swnet.sklaff.linux"
 	su news -c "/usr/local/news/bin/./ctlinnd newgroup swnet.sklaff.freebsd"
 	su news -c "/usr/local/news/bin/./ctlinnd newgroup swnet.sklaff.sklaffkom"
-	su news -c "/usr/local/news/bin/./ctlinnd newgroup swnet.sklaff.testing"
+	su news -c "/usr/local/news/bin/./ctlinnd newgroup swnet.sklaff.test"
 
 	
 
