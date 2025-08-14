@@ -10,6 +10,20 @@ FreeBSD (som root) :
 
 Var programmet hamnar skiljer sig tyvärr drastiskt mellan de två. FreeBSD håller sig, som väntat, "True to the original" medans Debian har hittat på helt nya sökvägar. Det här slipper du om du bygger själv, men personligen fick jag något strul med Perl jag inte orkade gräva vidare i, så vi får ta det för vad det är.
 
+TIPS!
+
+I debian kan vi skapa symlinks så vi får vettiga sökvägar.
+
+som root :
+
+    mkdir /usr/local/news
+    ln -s /etc/news /usr/local/news/etc
+    ln -s /var/lib/news /usr/local/news/db
+    ln -s /usr/lib/news/examples/ /usr/local/news/examples
+    ln -s /usr/lib/news/* /usr/local/news/
+
+Då funkar båda sökvägarna nedan i båda systemen. Behövs kanske provköras en gång till.
+
 Först behöver vi troligtvis ändra några småsaker i sklaff.h : 
 
 Debian :
