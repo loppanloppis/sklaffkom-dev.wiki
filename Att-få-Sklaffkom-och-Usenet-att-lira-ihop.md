@@ -92,7 +92,7 @@ Förhopningsvis får du nu svar ifrån servern, och kan ge kommandot "quit" för
 Nu är det dags att välja ut ett gäng newsgrupper du vill synka med sklaffkom. För denna guides syfte väljer vi ut "comp.bbs.misc". Om du behöver ta dig ut på usenet för att kolla rekommenderar jag följande två gratis-alternativ :  
   
 	https://www.eternal-september.org/
-	https://usenet.blueworldhosting.com/
+	https://news.blueworldhosting.com/
 
 På eternal-september behöver man regga ett (gratis) konto, medans blueworldhosting.com är helt öppet för läsning (men konto krävs för att kunna posta egna inlägg). Bra klienter tycker jag är tin/rtin (cli) eller Sylpheed (gui).
 
