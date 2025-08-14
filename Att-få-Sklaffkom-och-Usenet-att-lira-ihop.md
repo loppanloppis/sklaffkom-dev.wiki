@@ -114,7 +114,7 @@ Inn behöver känna till de grupper vi valt ut, det gör vi på följande sätt 
 
 Debian    
 
-	sudo -u news /usr/lib/news/bin/./ctlinnd newgroup comp.bbs.misc
+	sudo -u news /usr/local/news/bin/ctlinnd newgroup comp.bbs.misc
 
 FreeBSD
 
