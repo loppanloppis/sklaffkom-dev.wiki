@@ -1,4 +1,5 @@
 Din konfig (jag behöver motsvarande uppgifter ifrån dig!)
+
 su news -c /usr/local/news/etc/incoming.conf
 
 	peer sklaff.dev {
