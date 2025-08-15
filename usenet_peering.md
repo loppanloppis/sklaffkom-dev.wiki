@@ -1,19 +1,19 @@
 OBS detta är hur *du* behöver konfigurera incoming.conf, infeed.conf och newsfeeds - och jag behöver motsvarande info från dig så jag kan konfigurera mitt på samma sätt (fast med adressen till dig) :).
 
-su news -c /usr/local/news/etc/incoming.conf
+su news -c nano /usr/local/news/etc/incoming.conf
 
 	peer sklaff.dev {
         hostname: news.sklaff.dev
 	}	
 
-su news -c /usr/local/news/etc/innfeed.conf
+su news -c nano /usr/local/news/etc/innfeed.conf
 
 	peer sklaff.dev {
         ip-name:        news.sklaff.dev
         port-number:    119
 	}
 
-su news -c /usr/local/news/etc/newsfeeds
+su news -c nano /usr/local/news/etc/newsfeeds
 
 	eternal-september/eternal-september.org\
        :*,@*.bina*,@*.bain*,@*.dateien*,@*.pictures*,!local*,!junk/!local\
