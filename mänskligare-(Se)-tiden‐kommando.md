@@ -7,3 +7,8 @@ Inloggad 0 minuter.
 (Se) tiden -
 Klockan är nu 19:57 den 15 Augusti 2025,
 och du har varit inloggad i 15 minuter.
+
+Även :
+
+Veckodag
+Godmorgon / Godkväll etc
