@@ -12,3 +12,5 @@ och du har varit inloggad i 15 minuter.
 
 Veckodag
 Godmorgon / Godkväll etc
+
+`srand((unsigned)time(NULL) ^ getpid()); ska köras en gång vid programstart för bättre rotation`
