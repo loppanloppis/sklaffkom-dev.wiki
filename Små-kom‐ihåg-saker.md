@@ -38,3 +38,10 @@ Den här gamla todo ska väl betas av också ;)
 
 * Do something about !quote and sendbatch
   (gives raw format for surveys)
+
+
+
+
+Söka efter enbart date:
+
+`grep -rin '^Date: ' .`
