@@ -15,7 +15,7 @@ su news -c nano /usr/local/news/etc/innfeed.conf
 
 su news -c nano /usr/local/news/etc/newsfeeds
 
-	eternal-september/eternal-september.org\
+	sklaff.dev/sklaff.dev.org\
        :*,@*.bina*,@*.bain*,@*.dateien*,@*.pictures*,!local*,!junk/!local\
        :Ap,Tm:innfeed!
 	innfeed!\
