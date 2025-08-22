@@ -15,7 +15,7 @@ su news -c nano /usr/local/news/etc/innfeed.conf
 
 su news -c nano /usr/local/news/etc/newsfeeds
 
-	sklaff.dev/sklaff.dev.org\
+	sklaff.dev/sklaff.dev\
        :*,@*.bina*,@*.bain*,@*.dateien*,@*.pictures*,!local*,!junk/!local\
        :Ap,Tm:innfeed!
 	innfeed!\
@@ -43,8 +43,8 @@ su news -c "/usr/local/bin/nano /usr/local/news/newsgroups
 	swnet.sklaff.amiga      Allt om Amiga
 	swnet.sklaff.linux      Linux-disksussioner
 	swnet.sklaff.freebsd    Snack om FreeBSD
-	swenet.sklaff.sklaffkom Rörande utvecklingen av bbs-programmet SklaffKOM
-	swenet.sklaff.test	    Här går det bra att testa saker hej vilt
+	swnet.sklaff.sklaffkom Rörande utvecklingen av bbs-programmet SklaffKOM
+	swnet.sklaff.test	    Här går det bra att testa saker hej vilt
 
 
 Grupperna ovan ska då synka mellan din och min server utan någon mer åtgärd. Tror jag. OBS bara nya inlägg skickas - vill man ha äldre artiklar också sparade hos sig så är det fortfarande pullnews som gäller.
