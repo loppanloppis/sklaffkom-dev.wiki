@@ -1,26 +1,72 @@
-OBS detta är hur *du* behöver konfigurera incoming.conf, infeed.conf och newsfeeds - och jag behöver motsvarande info från dig så jag kan konfigurera mitt på samma sätt (fast med adressen till dig) :).
+OBS detta är *dina* inställningar, jag har ju redan fått motsvarande av dig som verkar funka (eftersom du får artiklar av mig ;)). 
+
+Men dubbelkolla så allt stämmer här :
 
 su news -c nano /usr/local/news/etc/incoming.conf
 
+	streaming:          true   # Streaming allowed by default.
+	max-connections:    8      # Per feed.
+
+	peer ME {
+	  hostname:         "ditt-hostname, localhost, 127.0.0.1, ::1"
+	}
+
 	peer sklaff.dev {
-        hostname: news.sklaff.dev
-	}	
+    hostname: news.sklaff.dev
+	}
 
 su news -c nano /usr/local/news/etc/innfeed.conf
 
 	peer sklaff.dev {
-        ip-name:        news.sklaff.dev
-        port-number:    119
+    ip-name:        news.sklaff.dev
+    port-number:    119
 	}
 
 su news -c nano /usr/local/news/etc/newsfeeds
 
-	sklaff.dev/sklaff.dev\
+	sklaff.dev/news.sklaff.dev\
+  	 :*,@*.bina*,@*.bain*,@*.dateien*,@*.pictures*,!local*,!junk/!local\
+ 	  :Ap,Tm:innfeed!
+
+	innfeed!\
+     :!*\
+     :Tc,Wnm*:/usr/local/news/bin/innfeed -y
+
+
+
+Kan det vara något jag missat i *mina* inställningar? Jag tror inte det - eftersom jag kan skicka till dig, samt ta emot ifrån min andra inn-server, men du kan ju ändå slänga ett getöga kanske :D :
+
+incoming.conf :
+
+	peer sklaffkom.se {
+    hostname: news.sklaffkom.se
+	}
+
+infeed.conf :
+
+	peer sklaffkom.se {
+    ip-name: news.sklaffkom.se
+	} 
+
+
+newsfeeds :
+
+	sklaffkom.se/news.sklaffkom.se\
        :*,@*.bina*,@*.bain*,@*.dateien*,@*.pictures*,!local*,!junk/!local\
        :Ap,Tm:innfeed!
-	innfeed!\
-         :!*\
-         :Tc,Wnm*:/usr/local/news/bin/innfeed -y
+
+
+
+
+
+
+
+
+
+- - - - - - -
+
+
+
 
 Mycket i newsfeeds-filen är ju helt obegripligt, men detta ska iallafall fungera. Får fördjupa oss i det senare :).
 
