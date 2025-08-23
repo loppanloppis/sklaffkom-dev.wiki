@@ -1,6 +1,6 @@
-OBS detta är *dina* inställningar, jag har ju redan fått motsvarande av dig som verkar funka (eftersom du får artiklar av mig ;)). 
+**OBS** detta är ***dina*** inställningar, jag har ju redan fått motsvarande av dig som verkar funka (eftersom du får artiklar av mig ;)). 
 
-Men dubbelkolla gärna så allt stämmer här :
+Men dubbelkolla gärna så allt stämmer här hos dig :
 
 /usr/local/news/etc/incoming.conf :
 
@@ -34,7 +34,7 @@ Men dubbelkolla gärna så allt stämmer här :
 
 
 
-Kan det vara något jag missat i *mina* inställningar? Jag tror inte det - eftersom jag kan skicka till dig, samt ta emot ifrån min andra inn-server, men du kan ju ändå slänga ett getöga kanske :D :
+Kan det vara något jag missat i *mina* inställningar? Jag tror inte det - eftersom jag kan skicka till dig, samt ta emot ifrån min andra inn-server, jag kan dessutom logga in på din news-server utan credentials sålänge jag gör det från sklaff.dev. Så jag förstår inte vad som kan vara fel. Men släng gärna ett getöga här att det ser rimligt ut :D :
 
 incoming.conf :
 
@@ -68,11 +68,18 @@ newsfeeds :
 
 
 
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
 
 - - - - - - -
 
 
+# KLART SLUT
 
+- - - - - - -
 
 
 # Inga förändringar nedan, men behåller det i dokumentationssyfte :) :
