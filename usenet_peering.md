@@ -1,8 +1,8 @@
 OBS detta är *dina* inställningar, jag har ju redan fått motsvarande av dig som verkar funka (eftersom du får artiklar av mig ;)). 
 
-Men dubbelkolla så allt stämmer här :
+Men dubbelkolla gärna så allt stämmer här :
 
-su news -c nano /usr/local/news/etc/incoming.conf
+/usr/local/news/etc/incoming.conf :
 
 	streaming:          true   # Streaming allowed by default.
 	max-connections:    8      # Per feed.
@@ -15,14 +15,14 @@ su news -c nano /usr/local/news/etc/incoming.conf
     hostname: news.sklaff.dev
 	}
 
-su news -c nano /usr/local/news/etc/innfeed.conf
+/usr/local/news/etc/innfeed.conf :
 
 	peer sklaff.dev {
     ip-name:        news.sklaff.dev
     port-number:    119
 	}
 
-su news -c nano /usr/local/news/etc/newsfeeds
+/usr/local/news/etc/newsfeeds :
 
 	sklaff.dev/news.sklaff.dev\
   	 :*,@*.bina*,@*.bain*,@*.dateien*,@*.pictures*,!local*,!junk/!local\
@@ -55,6 +55,12 @@ newsfeeds :
        :*,@*.bina*,@*.bain*,@*.dateien*,@*.pictures*,!local*,!junk/!local\
        :Ap,Tm:innfeed!
 
+	innfeed!\
+     :!*\
+     :Tc,Wnm*:/usr/local/news/bin/innfeed -y
+
+
+
 
 
 
@@ -66,6 +72,10 @@ newsfeeds :
 - - - - - - -
 
 
+
+
+
+# Inga förändringar nedan, men behåller det i dokumentationssyfte :) :
 
 
 Mycket i newsfeeds-filen är ju helt obegripligt, men detta ska iallafall fungera. Får fördjupa oss i det senare :).
