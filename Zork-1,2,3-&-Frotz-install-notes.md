@@ -18,7 +18,7 @@ We also need to set some defines in sklaff.h :
     #define FROTZ_HOME      DOORDIR "/frotz"              <- where infocom files and savedir lives (/doors/frotz is my suggestion) 
     #define FROTZ_ZORK1     "zork1.z3"                    <- Filename of zork1
     #define FROTZ_ZORK2     "zork2.z3"                    <- For simplicity you can downloads these files here :
-    #define FROTZ_ZORK3     "zork3.z3"                    <- https://github.com/loppanloppis/sklaffkom-dev/tree/master/extprogs/infocom
+    #define FROTZ_ZORK3     "zork3.z3"                    <- https://bbs.chimia.se/files/
 
 
 Next we need to create directories
