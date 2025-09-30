@@ -65,7 +65,6 @@ Let's first test if this works locally :
 
     (echo 'ClientAuthname: 'test ; echo 'ClientPassword: testing') | /usr/local/news/bin/auth/passwd/./ckpasswd -f /usr/local/news/db/users.pass
 
-If it returns "User:testing", we're all good.
+If it returns "User:testing", we're all good, and as long as port 119 is open to the world, you can now create real users with the method above.
 
-
-TO BE CONTINUED
+Don't forget to delete the test / testing-user :).
