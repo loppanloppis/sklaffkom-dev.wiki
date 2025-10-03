@@ -267,7 +267,7 @@ So, now with BBSlink up and running, we can integrate it with Sklaffkom.
 
 The integration itself needs more work. Much more work. But here's what you need to do to prepare any Sklaffkom installation :
 
-* Create a new subdir in your doordir. It's defined in sklaff.h, but I really recommend that you still to the default /doors. 
+* Create a new subdir in your doordir. It's defined in sklaff.h, but I really recommend that you stick to the default /doors. 
 
 So,
 
