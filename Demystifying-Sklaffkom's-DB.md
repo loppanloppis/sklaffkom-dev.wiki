@@ -17,7 +17,7 @@ Example post (comment) (local conference)
 
 	5:1000:1753236390:4:0:1000:2:0
 	______________________________
-	5 : Text number
+	5 : Text number (th.num)
 	1000 : Author ID (th.author)
 	1753236390 : Unix time (th.time)
 	4 : This text (5) is a comment of text (4). (th.comment_num)
