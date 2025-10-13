@@ -18,13 +18,13 @@ Example post (comment) (local conference)
 	5:1000:1753236390:4:0:1000:2:0
 	______________________________
 	5 : Text number
-	1000 : Author ID
-	1753236390 : Unix time
-	4 : This text (5) is a comment of text (4).
-	0 : Unknown
-	1000 : "Receiver ID" (User ID of original poster)
-	2 : Number of lines
-	0  : Unknown
+	1000 : Author ID (th.author)
+	1753236390 : Unix time (th.time)
+	4 : This text (5) is a comment of text (4). (th.comment_num)
+	0 : Used with "personlig kommentar" to keep track of which conf original post is from? (th.comment_conf)
+	1000 : "Receiver ID" (User ID of original poster) (th.comment_author)
+	2 : Number of lines (th.size)
+	0  : Text type? 0 = text, 1 = survey
 
 
 And at the end :
