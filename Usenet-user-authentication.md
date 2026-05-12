@@ -63,7 +63,7 @@ sudo -u news nano /usr/local/news/etc/readers.conf OR su news -c "nano /usr/loca
     
 Let's first test if this works locally :
 
-    (echo 'ClientAuthname: 'test ; echo 'ClientPassword: testing') | /usr/local/news/bin/auth/passwd/./ckpasswd -f /usr/local/news/db/users.pass
+    (echo 'ClientAuthname: 'testing ; echo 'ClientPassword: testing') | /usr/local/news/bin/auth/passwd/./ckpasswd -f /usr/local/news/db/users.pass
 
 If it returns "User:testing", we're all good, and as long as port 119 is open to the world, you can now create real users with the method above.
 
