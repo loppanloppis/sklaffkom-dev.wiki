@@ -19,7 +19,14 @@ Usage examples :
 
 I ran into several issues with file permissions when trying to get outgoing echomail to work in SklaffKOM, because normal bbs users does not have write (or read) access to the SklaffKOM db directly, nor can the normal user run the necessary tools such as ftntoss.
 
-I resorted to having a "queue-system". When a regular user make a ftn post, it's saved in directories outside SklaffKOM's db. They are automatically created when running "Make install".
+I resorted to having a "queue-system". When a regular user make a ftn post, it's saved in directories outside SklaffKOM's db. They are automatically created when you first install SklaffKOM (sudo make installdb). However, current installs would have to create them manually, like so :
+
+    sudo mkdir -p /usr/local/sklaff/ftnqueue/tmp
+    sudo mkdir -p /usr/local/sklaff/ftnqueue/pending
+    sudo chown -R sklaff /usr/local/sklaff/ftnqueue
+    sudo chmod -R og-rwx /usr/local/sklaff/ftnqueue
+
+_(assuming your sklaffdir is /usr/local/sklaff, that is...)_
 
 ftnqueue-runner is a (pretty portable) shell script that picks up messages from this queue, and then launches ftntoss to export them to the appropriate echomail folder, as a new .msg message. Crashmail 2 will detect this new message and package it next time "crashmail SCAN" is run.
 
@@ -90,6 +97,10 @@ or
 This will detect every ftn conference you have created in SklaffKOM, and import all messages in the appropriate echomail folders.
 
 Currently, we do not need to worry about the --export... parameters. They were mainly used for testing. And while --export-one is actually being used, it's called from the ftnqueue script and nothing we need to worry about for now.
+
+It obviously make sense to put ftntoss in your crontab, in my case, I run it like so :
+
+    0 9 * * * /usr/local/binftntoss --import-all-areas --include-unsafe
 
 Some time in the future we will get rid of the shell script and let ftntoss do it all, but that's not where we're at right now :). At least we're in a functional state, and I'm already a little afraid to touch anything at this point haha.
 
