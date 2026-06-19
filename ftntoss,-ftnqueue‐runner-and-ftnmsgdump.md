@@ -93,7 +93,7 @@ It obviously makes sense to put ftntoss in your crontab, in my case, I run it li
 
 _Again, ftnqueue-runner is dealing with the exports, so a cron job is needed for ftnqueue-runner also, as described above._
 
-Currently, we do not need to worry about the --export... parameters. They were mainly used for testing. But if you really want to create a test message with ftntoss, use the --export-one <FTN-area> argument and edit these defines in ftntoss.c accordingly :
+Currently, we do not need to worry about the --export... parameters. They were mainly used for testing. But if you really want to create a test message with ftntoss, use the --export-test <FTN-area> argument and edit these defines in ftntoss.c accordingly :
 
 	#define FTN_OUR_ZONE  21
 	#define FTN_OUR_NET   3 
