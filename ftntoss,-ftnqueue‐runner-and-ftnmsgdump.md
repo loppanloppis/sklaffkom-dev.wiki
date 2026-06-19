@@ -100,7 +100,7 @@ Currently, we do not need to worry about the --export... parameters. They were m
 
 It obviously makes sense to put ftntoss in your crontab, in my case, I run it like so :
 
-    0 9 * * * /usr/local/binftntoss --import-all-areas --include-unsafe
+    0 9 * * * /usr/local/bin/ftntoss --import-all-areas --include-unsafe
 
 _Again, ftnqueue-runner is dealing with the exports, so a cron job is needed for ftnqueue-runner also, as described above._
 
