@@ -38,22 +38,15 @@ Must be installed in your crontab, for example :
 
 Ok so here's the big one.
 
-This tool is similar to newstoss in the way it imports messages. It picks up some configuration from sklaff.h but if you want to send test messages you will have to edit this file and change these defines :
+This tool is similar to newstoss in the way it imports messages. It picks up some configuration from sklaff.h, most importingly : 
 
-	#define FTN_OUR_ZONE  21
-	#define FTN_OUR_NET   3 
-	#define FTN_OUR_NODE  242
-	#define FTN_OUR_POINT 0
+	#define FTN_SPOOL   "/usr/local/ftn/echomail"
 
-	#define FTN_HUB_ZONE  21
-	#define FTN_HUB_NET   3
-	#define FTN_HUB_NODE  100
-	#define FTN_HUB_POINT 0
-                                                                        
-	#define FTN_LOCAL_ATTR 0x0100
-	#define FTN_ORIGIN "Twilight Node"
+That's the directory where your echo areas live. Sklaff user must have write and read access to everything in it.
 
 Other than that, it relies on your crashmail 2 config. And, ultimately, binkd.
+
+**ftntoss is by design VERY verbose, so most errors should be easy to spot. And fix accordingly.**
 
 ftntoss is responsible for both importing and exporting echomail to / from SklaffKOM. For this to work, crashmail 2 and binkd have to be setup and function properly.
 
@@ -69,10 +62,6 @@ First off you have to create the conference inside Sklaffkom, like so :
 	Du är nu medlem i FSX_NET.
 
 	(Läsa) nästa text -> 
-
-As long as you have properly defined the echomail spooldir in sklaff.h, ftntoss will automagically find the messages :
-
-	#define FTN_SPOOL   "/usr/local/ftn/echomail"
 
 We can now run :
 
@@ -96,14 +85,29 @@ or
 
 This will detect every ftn conference you have created in SklaffKOM, and import all messages in the appropriate echomail folders.
 
-Currently, we do not need to worry about the --export... parameters. They were mainly used for testing. And while --export-one is actually being used, it's called from the ftnqueue script and nothing we need to worry about right now.
-
 It obviously makes sense to put ftntoss in your crontab, in my case, I run it like so :
 
-    0 9 * * * /usr/local/bin/ftntoss --import-all-areas --include-unsafe
+    0 9 * * * /usr/local/bin/ftntoss --import-all-areas --include-unsafe >/dev/null 2>&1
 
 _Again, ftnqueue-runner is dealing with the exports, so a cron job is needed for ftnqueue-runner also, as described above._
 
-Some time in the future we will get rid of the shell script and let ftntoss do it all, but that's not where we're at right now :). At least we're in a functional state, and I'm already a little afraid to touch anything at this point haha.
+Currently, we do not need to worry about the --export... parameters. They were mainly used for testing. But if you really want to create a test message with ftntoss, use the --export-one <FTN-area> argument and edit these defines in ftntoss.c accordingly :
+
+	#define FTN_OUR_ZONE  21
+	#define FTN_OUR_NET   3 
+	#define FTN_OUR_NODE  242
+	#define FTN_OUR_POINT 0
+
+	#define FTN_HUB_ZONE  21
+	#define FTN_HUB_NET   3
+	#define FTN_HUB_NODE  100
+	#define FTN_HUB_POINT 0
+                                                                        
+	#define FTN_LOCAL_ATTR 0x0100
+	#define FTN_ORIGIN "Twilight Node"
+
+This will create a new .msg file in the echomail area of your choice (such as FSX_TST).
+
+--export-one <FTN-area> <textnum> is what ftnqueue-runner uses to actually send a SklaffKOM post out in the ftn-world. In its current form it's not meant to be used manually. Some time in the future we will get rid of the shell script and let ftntoss do it all, but that's not where we're at right now :). At least we're in a functional state, and I'm already a little afraid to touch anything at this point haha.
 
 Good luck!
