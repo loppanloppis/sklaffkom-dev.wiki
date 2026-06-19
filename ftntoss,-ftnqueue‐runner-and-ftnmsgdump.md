@@ -13,7 +13,7 @@ Compile with :
 
 	cc -Wall -Wextra -O2 -o ftnmsgdump ftnmsgdump.c ftnmsg.c                   
 
-Usage examples :
+Usage example :
 
 	./ftnmsgdump /usr/local/ftn/echomail/FSX_NET/2.msg
 
