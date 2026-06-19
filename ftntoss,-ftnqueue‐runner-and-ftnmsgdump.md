@@ -1,5 +1,7 @@
 Here comes a brief explanation of these new SklaffKOM tools.
 
+Please note that only the .MSG format is supported, no JAM whatsoever. Sorry 😇
+
 # ftnmsgdump
 
 Maybe categorizes as a ".msg single file reader". Does not import anything, or touch the SklaffKOM db in any way. Does nothing besides vewing a .msg file for human eyes, basically.
