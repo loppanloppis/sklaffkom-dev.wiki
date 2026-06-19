@@ -89,7 +89,7 @@ or
 
 	ftntoss --import-all-areas --include-unsafe
 
-This will detect every ftn conference you have created in SklaffKOM, and import all messages in the appropriate echomail folders.
+This will detect every ftn conference you have created in SklaffKOM, and import all messages from the appropriate echomail folders into SklaffKOM.
 
 It obviously makes sense to put ftntoss in your crontab, in my case, I run it like so :
 
