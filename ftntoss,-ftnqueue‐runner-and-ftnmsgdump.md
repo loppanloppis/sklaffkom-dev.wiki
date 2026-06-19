@@ -19,7 +19,7 @@ Usage examples :
 
 I ran into several issues with file permissions when trying to get outgoing echomail to work in SklaffKOM, because normal bbs users does not have write (or read) access to the SklaffKOM db directly, nor can the normal user run the necessary tools such as ftntoss.
 
-I resorted to having a "queue-system". When a regular user make a ftn post, it's saved in directories outside SklaffKOM's db. They are automatically created when you first install SklaffKOM (sudo make installdb). However, current installs would have to create them manually, like so :
+I resorted to having a "queue-system". When a regular user make a ftn post, it's saved in a directory outside SklaffKOM's db. They are automatically created when you first install SklaffKOM (sudo make installdb). However, current installs would have to create them manually, like so :
 
     sudo mkdir -p /usr/local/sklaff/ftnqueue/tmp
     sudo mkdir -p /usr/local/sklaff/ftnqueue/pending
@@ -38,7 +38,7 @@ Must be installed in your crontab, for example :
 
 Ok so here's the big one.
 
-This tool is similar to newstoss in the way it imports messages. It picks up some configuration from sklaff.h, most importingly : 
+This tool is similar to **newstoss** in the way it imports messages. It picks up some configuration from sklaff.h, most importingly : 
 
 	#define FTN_SPOOL   "/usr/local/ftn/echomail"
 
