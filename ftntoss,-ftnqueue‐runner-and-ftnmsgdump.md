@@ -32,7 +32,7 @@ _(assuming your sklaffdir is /usr/local/sklaff, that is...)_
 
 ftnqueue-runner is a (pretty portable) shell script that picks up messages from this queue, and then launches ftntoss to export them to the appropriate echomail folder, as a new .msg message. Crashmail 2 will detect this new message and package it next time "crashmail SCAN" is run.
 
-Must be installed in your crontab, for example :
+Must be installed in your crontab. Example :
 
 	*/5 * * * * /usr/local/bin/ftnqueue-runner
 
@@ -77,7 +77,7 @@ or
 
 	ftntoss --import-all FSX_NET --include-unsafe
 
-_NOTE : you will probably want to use the --include-unsafe parameter always, as it imports all echomail regardless of broken metadata and such. I needed it to take caution while figuring out how threading and the database works. Honestly I'm still figuring it out, which is why the "safe default" stays for now :D._
+_NOTE : you will probably want to use the --include-unsafe parameter always, as it imports all echomail regardless of broken metadata and such. I needed it to take caution while figuring out how threading, and the SklaffKOM database in general works. Honestly I'm still figuring it out, which is why the "safe default" stays for now :D._
 
 If everything is setup right, ftntoss will look in the /usr/local/ftn/echomail/FSX_NET directory for new .msg messages.
 
