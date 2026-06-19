@@ -40,11 +40,11 @@ Mike will get back to you in a couple of days with your authorization code and l
 Once we have python3 installed (depends on your system), we can download bbslink3.py from the link Mike will give you once you are registered.
 
 You'll need to add your authorization codes (again, provided by Mike once he sees your application) and add them to bbslink3.py.
-For convenience I renamed the script to bbslink.py, and if I remember correctly also did chmod +x on it.
+For convenience I renamed the script to bbslink.py, I mostlikely did chmod +x on it.
 
 The syntax is :
 
-	./bbslink.py <doogame> <userid>
+	./bbslink.py <doorgame> <userid>
 
 On some systems you may have to :
 
@@ -286,26 +286,4 @@ It's probably wise to let sklaffuser be the owner and set generous permissions :
 	sudo chown sklaff:sklaff -R /doors/
 	sudo chmod 775 -R /doors
 	
-	
-
-
-If you're on the latest Sklaffkom-codebase (v1.33beta9 or above)
-you can now run the game from your bbs with the command
-
-	bbslink usurper
-	
-	
-	
-If the game seems stuck - it's because the first "Press a key"-prompt is displayed in a almost black font on black background. This is a bug that I will propose a fix for. For now just remember to hit a key two times. Then you will get to the game's main manu.
-
-Sklaffkom is wise enough to know that if you have UTF-8 enabled it will wrap the game in the CP437 program we just installed.
-
-But not all games uses CP437, so there are still tweaks needed.
-
-Also, launching a game with "BBSlink usurper" is not great either.
-
-Two options for the future (once we know if we even want to keep this feature) would be ether the command "Play Usurper", or just "Usurper".
-
-We'll see.
-
-That's it for now, updates coming as progress is being made to the intergration.
+Next up, just hit the "BBSLink" or "Spela (onlinespel) / Play (doorgames)" command inside SklaffKOM. Game on!
