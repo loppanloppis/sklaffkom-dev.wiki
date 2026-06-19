@@ -117,3 +117,102 @@ This will create a new .msg file in the echomail area of your choice (such as FS
 "--export-one (FTN-area) (textnum)" is what ftnqueue-runner uses to actually send a SklaffKOM post out in the ftn-world. In its current form it's not meant to be used manually. Some time in the future we will get rid of the shell script and let ftntoss do it all, but that's not where we're at right now :). At least we're in a functional state, and I'm already a little afraid to touch anything (beside bug fixes) at this point haha.
 
 Good luck!
+
+. . . . . . .
+
+# Tips and tricks
+
+* There is a "packet debugger" available at https://clrghouz.bbs.dege.au/ , and I wouldn't have made it this far without it. During setup, disable binkd and let crashmail 2 run, then find your outbound dir, extract the .sr* file and let the debugger work through your .pkt file. If all looks good there, your setup is perfect and your message should be well received out there.
+
+MY WORKING CRONTAB :
+
+	*/5 * * * * /usr/bin/crashmail TOSS SETTINGS /usr/local/ftn/etc/crashmail.prefs >/dev/null 2>&1
+	*/5 * * * * /usr/bin/crashmail SCAN SETTINGS /usr/local/ftn/etc/crashmail.prefs >/dev/null 2>&1
+	17 4 * * * /usr/local/sbin/binkd -P 21:3/100@fsxnet /usr/local/ftn/etc/binkd.conf >/dev/null 2>&1
+	0 9 * * * /usr/local/bin/ftntoss --import-all-areas --include-unsafe
+	*/5 * * * * /usr/local/bin/ftnqueue-runner
+
+MY WORKING BINKD CONFIG :
+
+	domain fsxnet /usr/local/ftn/outbound 21
+
+	address 21:3/242@fsxnet
+
+	sysname "Twilight Node"
+	location "Sweden"
+	sysop "Peter London"
+	nodeinfo 115200,TCP,BINKP
+
+	log /usr/local/ftn/log/binkd.log
+	loglevel 5
+	conlog 4
+
+	inbound /usr/local/ftn/inbound
+	inbound-nonsecure /usr/local/ftn/insecure
+	temp-inbound /usr/local/ftn/temp
+
+	minfree 2048
+	minfree-nonsecure 2048
+
+	try 10
+	hold 10m
+	send-if-pwd
+	prescan
+
+	#
+	#Hub/uplink
+	# Format:
+	# node HUB_ADRESS@fidonet HOSTNAME PASSWORD
+	#
+	node 21:3/100@fsxnet n3.z21.bbs.dege.au my-session-pasword
+
+MY WORKING CRASHMAIL CONFIG :
+
+
+	SYSOP "Peter London"
+
+	LOGFILE "/usr/local/ftn/log/crashmail.log"
+	LOGLEVEL 5
+
+	DUPEFILE "/usr/local/ftn/log/crashmail.dupes" 20000
+	DUPEMODE BAD
+	LOOPMODE LOG+BAD
+
+	MAXPKTSIZE 50
+	MAXBUNDLESIZE 100
+	DEFAULTZONE 21
+
+	INBOUND "/usr/local/ftn/inbound"
+	OUTBOUND "/usr/local/ftn/outbound"
+	TEMPDIR "/usr/local/ftn/temp"
+	CREATEPKTDIR "/usr/local/ftn/temp"
+	PACKETDIR "/usr/local/ftn/outbound"
+	STATSFILE "/usr/local/ftn/log/crashmail.stats"
+
+	PACKER "ZIP" "/usr/bin/zip -j %a %f" "/usr/bin/unzip -j %a" "PK"
+
+	AKA 21:3/242.0
+	DOMAIN "fsxnet"
+
+	NODE 21:3/100.0 "ZIP" "my-packet-password" PACKNETMAIL AUTOADD
+	DEFAULTGROUP A
+	AREAFIXINFO "my-areafix-password" "" "" ""
+	REMOTESYSOP "Deon George"
+
+	NETMAIL "NETMAIL" 21:3/242.0 MSG "/usr/local/ftn/netmail"
+	AREA "BAD" 21:3/242.0 MSG "/usr/local/ftn/echomail/BAD"
+
+	AREA "FSX_GEN" 21:3/242.0 MSG "/usr/local/ftn/echomail/FSX_GEN"
+	EXPORT %21:3/100.0
+	GROUP A
+	DESCRIPTION "fsxNet general"
+
+	AREA "FSX_BBS" 21:3/242.0 MSG "/usr/local/ftn/echomail/FSX_BBS"
+	EXPORT %21:3/100.0
+	GROUP A
+	DESCRIPTION "fsxNet BBS discussion"
+
+	AREA "FSX_TST" 21:3/242.0 MSG "/usr/local/ftn/echomail/FSX_TST"
+	EXPORT %21:3/100.0
+	GROUP A
+	DESCRIPTION "fsxNet test area"
