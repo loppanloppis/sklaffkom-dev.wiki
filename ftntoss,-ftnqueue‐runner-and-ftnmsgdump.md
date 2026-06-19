@@ -126,7 +126,7 @@ Good luck!
 
 * There is a "packet debugger" available at https://clrghouz.bbs.dege.au/ , and I wouldn't have made it this far without it. During setup, disable binkd and let crashmail 2 run (crashmail SCAN), then find your outbound dir, extract the .sr* file and let the debugger work through your .pkt file. If all looks good there, your setup is perfect and your message should be well received out there.
 
-MY WORKING CRONTAB :
+## My working crontab :
 
 	*/5 * * * * /usr/bin/crashmail TOSS SETTINGS /usr/local/ftn/etc/crashmail.prefs >/dev/null 2>&1
 	*/5 * * * * /usr/bin/crashmail SCAN SETTINGS /usr/local/ftn/etc/crashmail.prefs >/dev/null 2>&1
@@ -134,7 +134,7 @@ MY WORKING CRONTAB :
 	0 9 * * * /usr/local/bin/ftntoss --import-all-areas --include-unsafe
 	*/5 * * * * /usr/local/bin/ftnqueue-runner
 
-MY WORKING BINKD CONFIG :
+## My working binkd config :
 
 	domain fsxnet /usr/local/ftn/outbound 21
 
@@ -168,8 +168,7 @@ MY WORKING BINKD CONFIG :
 	#
 	node 21:3/100@fsxnet n3.z21.bbs.dege.au my-session-pasword
 
-MY WORKING CRASHMAIL CONFIG :
-
+## My working crashmail config :
 
 	SYSOP "Peter London"
 
