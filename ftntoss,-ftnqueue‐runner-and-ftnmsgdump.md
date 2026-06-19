@@ -40,7 +40,11 @@ Must be installed in your crontab, for example :
 
 Ok so here's the big one.
 
-This tool is similar to **newstoss** in the way it imports messages. It picks up some configuration from sklaff.h, most importingly : 
+This tool is similar to **newstoss** in the way it imports messages. 
+
+Type ftntoss without passing an argument to get a glimpse of all available arguments. The important ones will be described below.
+
+ftntoss picks up some configuration from sklaff.h, most importingly : 
 
 	#define FTN_SPOOL   "/usr/local/ftn/echomail"
 
@@ -93,7 +97,7 @@ It obviously makes sense to put ftntoss in your crontab, in my case, I run it li
 
 _Again, ftnqueue-runner is dealing with the exports, so a cron job is needed for ftnqueue-runner also, as described above._
 
-Currently, we do not need to worry about the --export... parameters. They were mainly used for testing. But if you really want to create a test message with ftntoss, use the '--export-test <FTN-area>' argument and edit these defines in ftntoss.c accordingly :
+Currently, we do not need to worry about the --export... parameters. They were mainly used for testing. But if you really want to create a test message with ftntoss, use the "--export-test (FTN-area)" argument and edit these defines in ftntoss.c accordingly :
 
 	#define FTN_OUR_ZONE  21
 	#define FTN_OUR_NET   3 
@@ -110,6 +114,6 @@ Currently, we do not need to worry about the --export... parameters. They were m
 
 This will create a new .msg file in the echomail area of your choice (such as FSX_TST).
 
-'--export-one <FTN-area> <textnum>' is what ftnqueue-runner uses to actually send a SklaffKOM post out in the ftn-world. In its current form it's not meant to be used manually. Some time in the future we will get rid of the shell script and let ftntoss do it all, but that's not where we're at right now :). At least we're in a functional state, and I'm already a little afraid to touch anything (beside bug fixes) at this point haha.
+"--export-one (FTN-area) (textnum)" is what ftnqueue-runner uses to actually send a SklaffKOM post out in the ftn-world. In its current form it's not meant to be used manually. Some time in the future we will get rid of the shell script and let ftntoss do it all, but that's not where we're at right now :). At least we're in a functional state, and I'm already a little afraid to touch anything (beside bug fixes) at this point haha.
 
 Good luck!
