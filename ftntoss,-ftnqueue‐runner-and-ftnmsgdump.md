@@ -1,5 +1,3 @@
-ftntoss, ftnqueue-runner and ftnmsgdump
-
 Here comes a brief explanation of these new SklaffKOM tools.
 
 # ftnmsgdump
