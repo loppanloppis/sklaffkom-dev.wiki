@@ -118,11 +118,13 @@ This will create a new .msg file in the echomail area of your choice (such as FS
 
 Good luck!
 
-. . . . . . .
+
+***
+
 
 # Tips and tricks
 
-* There is a "packet debugger" available at https://clrghouz.bbs.dege.au/ , and I wouldn't have made it this far without it. During setup, disable binkd and let crashmail 2 run, then find your outbound dir, extract the .sr* file and let the debugger work through your .pkt file. If all looks good there, your setup is perfect and your message should be well received out there.
+* There is a "packet debugger" available at https://clrghouz.bbs.dege.au/ , and I wouldn't have made it this far without it. During setup, disable binkd and let crashmail 2 run (crashmail SCAN), then find your outbound dir, extract the .sr* file and let the debugger work through your .pkt file. If all looks good there, your setup is perfect and your message should be well received out there.
 
 MY WORKING CRONTAB :
 
