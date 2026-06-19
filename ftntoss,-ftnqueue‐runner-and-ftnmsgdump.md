@@ -96,11 +96,13 @@ or
 
 This will detect every ftn conference you have created in SklaffKOM, and import all messages in the appropriate echomail folders.
 
-Currently, we do not need to worry about the --export... parameters. They were mainly used for testing. And while --export-one is actually being used, it's called from the ftnqueue script and nothing we need to worry about for now.
+Currently, we do not need to worry about the --export... parameters. They were mainly used for testing. And while --export-one is actually being used, it's called from the ftnqueue script and nothing we need to worry about right now.
 
-It obviously make sense to put ftntoss in your crontab, in my case, I run it like so :
+It obviously makes sense to put ftntoss in your crontab, in my case, I run it like so :
 
     0 9 * * * /usr/local/binftntoss --import-all-areas --include-unsafe
+
+_Again, ftnqueue-runner is dealing with the exports, so a cron job is needed for ftnqueue-runner also, as described above._
 
 Some time in the future we will get rid of the shell script and let ftntoss do it all, but that's not where we're at right now :). At least we're in a functional state, and I'm already a little afraid to touch anything at this point haha.
 
