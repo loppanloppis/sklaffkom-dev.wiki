@@ -1,6 +1,6 @@
-Here comes a brief explanation of these new SklaffKOM tools.
+Here comes a brief explanation of these new SklaffKOM tools for connecting SklaffKOM to the FTN world.
 
-Please note that only the .MSG format is supported, no JAM whatsoever. Sorry 😇
+Please note that only the .MSG format is supported, no JAM whatsoever. Sorry 😇.
 
 # ftnmsgdump
 
