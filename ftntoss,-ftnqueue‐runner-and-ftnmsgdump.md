@@ -195,6 +195,8 @@ Good luck!
 	AKA 21:3/242.0
 	DOMAIN "fsxnet"
 
+        ROUTE "21:*/*.*" "21:3/100.0" 21:3/242.0
+
 	NODE 21:3/100.0 "ZIP" "my-packet-password" PACKNETMAIL AUTOADD
 	DEFAULTGROUP A
 	AREAFIXINFO "my-areafix-password" "" "" ""
