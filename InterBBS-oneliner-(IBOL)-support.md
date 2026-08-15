@@ -69,6 +69,6 @@ Vill du skriva en rad? (j/n) n
 
 (Gå till) nästa möte -> 
 ```
-**Enjoy and please report any weaknesses or oversights (aka bugs) on my part 🤣**
+Enjoy and please report any weaknesses or oversights (aka bugs) on my part 🤣
 
 Peter
