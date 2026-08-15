@@ -1,5 +1,5 @@
 SklaffKOM v1.33rc2 just got a new random feature - InterBBS oneliner support.
-
+# Introduction 
 Why, one may ask. Well, for a long time I've wanted to have a "wall" displayed during logout, displaying the most recents oneliners submitted from other users. Realizing there won't be much traffic, I wanted to write a "universal" wall door for other bbs'es to connect to (like uMRC chat), however it turned out someone else already invented this, it's available as a Mystic add-on ([IBOL by Darryl Perry](https://phoenix.bnbbbs.net/files/fsxnet/fsx_mutl/index.html)).
 
 Currently, the traffic is in the fsxnet FSX_DAT echo area, and each "oneliner" is stored as unecrypted, regular echomail. Like so :
