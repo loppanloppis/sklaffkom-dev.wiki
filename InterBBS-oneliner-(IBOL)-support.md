@@ -28,7 +28,7 @@ We first have to rebuild the cache (only once on each new installation) :
 
 `./ibolimport --rebuild /ftn/echomail/FSX_DAT`
 
-It will import all current oneliners to a format SklaffKOM will understand. Two new folders are created automatically (SKLAFFDIR/db/ibol/entries and SKLAFFDIR/db/ibol/state).
+It will import all current oneliners to a format SklaffKOM will understand. A new folder is created automatically (SKLAFFDIR/db/ibol).
 
 For future posts to arrive, put this in crontab :
 
