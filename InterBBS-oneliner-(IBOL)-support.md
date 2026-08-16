@@ -22,7 +22,7 @@ Current implementation in SklaffKOM does not yet display at logout, but instead 
 
 # How to get this working
 
-We assume you already subscribe to FSX_DAT and your echobase is /ftn/echomail/FSX_DAT.
+We assume you already subscribe to FSX_DAT and your echobase is /ftn/echomail/FSX_DAT. You're running SklaffKOM v1.33rc2 or later.
 
 We first have to rebuild the cache (only once on each new installation) :
 
@@ -50,6 +50,8 @@ The default settings for exporting oneliners should probably be left untouched :
 #define IBOL_FTN_DOMAIN   "fsxnet"
 #define IBOL_FTN_AREA     "FSX_DAT"
 ```
+ftntoss and ftnqueue-runner are responsible for shipping your oneliners. A FSX_DAT conference in SklaffKOM is **not** required.
+
 Quick demo :
 ```
 (Gå till) nästa möte -> väggen
