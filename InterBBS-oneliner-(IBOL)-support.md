@@ -18,7 +18,7 @@ Oneliner: There are 17 days remaining until the catastrophic event.
 --- Mystic BBS v1.12 A48 (Linux/64)
  * Origin: Shipwrecks & Shibboleths [San Francisco, CA - USA] (21:1/227)
 ```
-Current implementation in SklaffKOM does not yet display at logout, but instead has it's own command "Väggen" / "Wall".
+Current implementation in SklaffKOM has it's own command "Väggen" / "Wall" - and - if enabled in sklaff.h - displays during logout for those who want to see it (can be disabled with the interbbs flag).
 
 # How to get this working
 
@@ -34,7 +34,7 @@ For future posts to arrive, put this in crontab :
 
 `18 */6 * * * /usr/local/bin/ibolimport --update /ftn/echomail/FSX_DAT >/dev/null 2>&1`
 
-It does not need to be run particilarly often since updates are sparse. Once a day if you're lucky.
+It does not need to be run particilarly often since updates are sparse. Once a day or so.
 
 Last thing we need to do is to enable it in sklaff.h. Change this value to anything above 0 :
 ```
