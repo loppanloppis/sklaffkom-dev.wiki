@@ -18,7 +18,16 @@ Oneliner: There are 17 days remaining until the catastrophic event.
 --- Mystic BBS v1.12 A48 (Linux/64)
  * Origin: Shipwrecks & Shibboleths [San Francisco, CA - USA] (21:1/227)
 ```
-Current implementation in SklaffKOM has it's own command "Väggen" / "Wall" - and - if enabled in sklaff.h - displays during logout for those who want to see it (can be disabled with the interbbs flag).
+The SklaffKOM implementation consists of several parts :
+
+* Automatic display of the wall during logout.
+* A new user flag for the users who really don't want to see this wall.
+* A new command : "Väggen" / "Wall", that displays the same wall "on demand" so to speak.
+* A new cron tool - ibolimport - responsible for the imports. (ftntoss has built in support for posting oneliners). 
+
+**NOTE! By default, everything regarding this wall is disabled. SysOp's who don't want it really don't have to anything.**
+
+To get it running, some configuration is needed. Keep reading :D.
 
 # How to get this working
 
