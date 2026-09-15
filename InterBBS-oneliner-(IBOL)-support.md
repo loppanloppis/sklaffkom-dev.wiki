@@ -1,8 +1,18 @@
-SklaffKOM v1.33rc2 just got a new random feature - InterBBS oneliner support.
-# Introduction 
-Why, one may ask. Well, for a long time I've wanted to have a "wall" displayed during logout, displaying the most recent oneliners submitted by other callers. Realizing there won't be much traffic, I wanted to write a "universal" wall door for other bbs'es to connect to (like the uMRC chat), however it turned out someone else already invented this, it's available as a Mystic add-on ([IBOL by Darryl Perry](https://phoenix.bnbbbs.net/files/fsxnet/fsx_mutl/index.html)).
+SklaffKOM v1.33rc2 just got a new random feature - **InterBBS oneliner support**. :D
 
-Currently, the traffic is in the fsxnet FSX_DAT echo area, and each "oneliner" is stored as unecrypted, regular echomail. Like so :
+## Introduction 
+
+Why, one may ask. 
+
+For a long time I've wanted to have a small "wall" displayed during logout, showing the most recent oneliners submitted by other callers.
+
+Realizing there probably wouldn't be much traffic on a wall limited to one SklaffKOM installation, my first idea was to write some kind of universal wall door that other BBSes could connect to — a bit like the uMRC chat.
+
+As it turns out, someone else already invented this. :)
+
+**IBOL (InterBBS Oneliner)** is available as a Mystic add-on by Darryl Perry, and its messages are currently distributed through the fsxNet `FSX_DAT` echomail area.
+
+The nice thing is that there really isn't much magic involved. Each oneliner is stored as ordinary, unencrypted FTN echomail:
 
 ```
 ─ fsxNet data (21:3/242) ───────────────────────────────────────────── FSX_DAT ─
@@ -18,22 +28,37 @@ Oneliner: There are 17 days remaining until the catastrophic event.
 --- Mystic BBS v1.12 A48 (Linux/64)
  * Origin: Shipwrecks & Shibboleths [San Francisco, CA - USA] (21:1/227)
 ```
+
+This made IBOL quite easy to integrate into SklaffKOM without introducing yet
+another network protocol.
+
+## SKlaffKOM ♥ IBOL
+
 The SklaffKOM implementation consists of several parts :
 
-* Automatic display of the wall during logout.
-* A new user flag for the users who really don't want to see this wall.
-* A new command : "Väggen" / "Wall", that displays the same wall "on demand" so to speak.
-* A new cron tool - ibolimport - responsible for the imports. (ftntoss has built in support for posting oneliners). 
+* The InterBBS wall can automatically be displayed during normal logout.
+* Users get an InterBBS user flag, allowing them to disable the logout wall
+if they don't want to see it.
+* The commands "Väggen" / "Wall" display the wall on demand.
+* ibolimport imports IBOL messages from FSX_DAT into a small local cache used by SklaffKOM.
+* ftntoss and ftnqueue-runner handle outgoing oneliners.
 
-**NOTE! By default, everything regarding this wall is disabled. SysOp's who don't want it really don't have to anything.**
+## IBOL is optional
 
-To get it running, some configuration is needed. Keep reading :D.
+By default, the automatic logout wall is disabled.
 
-# How to get this working
+If you don't want IBOL on your BBS, you don't have to do anything. The rest of
+SklaffKOM works exactly as before.
 
-We assume you already subscribe to FSX_DAT and your echobase is /ftn/echomail/FSX_DAT. You're running SklaffKOM v1.33rc2 or later.
+If you do want it, there's a little configuration to do first.
 
-We first have to rebuild the cache (only once on each new installation) :
+Keep reading. :D
+
+## Installation and configuration
+
+We assume you are already connected to fsxNet, subscribed to FSX_DAT, and your echobase is stored in .MSG format in a directory on your server (such as /ftn/echomail/FSX_DAT, for example). 
+
+On a new installation, run ibolimport --rebuild once:
 
 `./ibolimport --rebuild /ftn/echomail/FSX_DAT`
 
@@ -52,14 +77,27 @@ Last thing we need to do is to enable it in sklaff.h. Change this value to anyth
 
 5 or so makes sense.
 
-The default settings for exporting oneliners should probably be left untouched :
+When enabled, the InterBBS user flag defaults to on, so users will see the wall
+during normal logout unless they choose to disable it.
+
+The default settings for outgoing oneliners should normally be left alone:
 
 ```
 #define IBOL_ONELINER_MAX 65
 #define IBOL_FTN_DOMAIN   "fsxnet"
 #define IBOL_FTN_AREA     "FSX_DAT"
 ```
-ftntoss and ftnqueue-runner are responsible for shipping your oneliners. A FSX_DAT conference in SklaffKOM is **not** required.
+IBOL_ONELINER_MAX is the maximum length of a locally posted oneliner.
+
+Outgoing messages are queued by SklaffKOM and exported by ftntoss /
+ftnqueue-runner.
+
+A separate FSX_DAT conference inside SklaffKOM is not required. The FTN
+configuration is used directly when the message is exported.
+
+## Using the wall
+
+The wall can be displayed at any time with command "Väggen" in the Swedish version, or "Wall" in the English version.
 
 Quick demo :
 ```
@@ -80,6 +118,21 @@ Vill du skriva en rad? (j/n) n
 
 (Gå till) nästa möte -> 
 ```
+
+After displaying the wall, SklaffKOM asks whether you want to add a new oneliner.
+
+If you do, it is queued as an outgoing IBOL message and later exported to FSX_DAT by the normal FTN queue machinery.
+
+## User preference
+
+When the automatic logout wall is enabled by the SysOp, individual users can still choose whether they want to see it, by turning the new "InterBBS"-flag on or off.
+
+Disabling the flag only disables the automatic wall during logout. The Väggen / Wall command can still be used manually.
+
+## That's it
+
+That's pretty much it. :)
+
 Enjoy and please report any weaknesses or oversights (aka bugs) on my part 🤣
 
 Peter
