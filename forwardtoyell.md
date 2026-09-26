@@ -69,7 +69,7 @@ SMS (4673123456): Testar nya modemet :)
 (Gå till) nästa möte -> 
 ```
 
-Vi antar att det fungerade fint. Då ska vi får detta att fungera på riktigt.
+Vi antar att det gick bra. Då ska vi få detta att fungera på riktigt.
 
 ## mmcli och modemet
 
@@ -94,6 +94,7 @@ mmcli -m 0
 sudo mmcli -i 0 --pin=1234  
 ```
 Om modemet fortfarande är disabled (troligt) måste vi även köra :
+
 ```
 sudo mmcli -m 0 --enable
 ```
@@ -166,7 +167,7 @@ I samma katalog hittar du scriptet "smsimport", lägg den bland övriga sklaffko
 ```
 sudo cp smsimport /usr/local/bin/
 ```
-Kolla nu att det finns ett sms som ligger i modemet och lurar (annars får du nog skicka ett nytt) :
+Kolla nu att det finns ett sms som ligger och lurar i modemet (annars får du nog skicka ett nytt) :
 
 ```
 mmcli -m 0 --messaging-list-sms
