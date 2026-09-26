@@ -22,7 +22,9 @@ Som vanligt har vi ett gäng antaganden :
 
 * Din sklaffkom-administratör heter sklaff och har gärna sudo-möjligheter. sudo används inte i den dagliga driften, men installationen förutsätter sudo eller root.
 
-* Du jobbar med filerna i det allra senaste repot (commit a37051a är särskilt viktig).
+* USB-modemet sitter i samma burk som SklaffKOM körs ifrån. Det går även att köra remote från annan maskin, men det täcks just nu inte av denna cheat sheet.
+
+* Du jobbar med filerna i det allra senaste repot (commits a37051a och 2ec84bd från 2026-09-27 är särskilt viktiga).
 
 * SklaffKOM ligger i sina standard-kataloger (/usr/local/sklaff och /usr/local/bin).
 
@@ -183,5 +185,37 @@ smsimport: storing 20260926T233200-2542022341.sms locally
 successfully deleted SMS from modem
 smsimport: deleted /org/freedesktop/ModemManager1/SMS/1 from modem
 ```
+Som synes ovan har en ny fil skapats i sms-spoolen, i mitt fall med filnamnet "20260926T233200-2542022341.sms". Vi kan ju dubbelkolla :
 
-Vi är dock inte färdiga här, även om vi kommit rätt långt :). Fortsättning följer.
+```
+sklaff@t450s:~$ ls -lah /usr/local/sklaff/db/sms/incoming/
+total 16K
+drwxr-x--- 2 sklaff sklaff 4.0K Sep 27 00:01 .
+drwxr-x--- 5 sklaff sklaff 4.0K Sep  3 22:16 ..
+-rw-r----- 1 sklaff sklaff   98 Sep  3 22:26 20260903T01405902-3957787949.sms
+-rw-r----- 1 sklaff sklaff   95 Sep 27 00:01 20260926T233200-2542022341.sms
+```
+Snyggt jobbat av oss!
+
+## smsprocess
+
+Då var det dags för den sista pusselbiten.
+
+I repots /etc-katalog finns även smsprocess. Installera den på vanligt sätt, förslagsvis :
+
+```
+sudo cp smsprocess /usr/local/bin
+```
+Starta nu SklaffKOM, och kör smsprocess i ett annat terminalfönster. Förhoppningsvis får vi BINGO!, och SMS'et syns inne i SklaffKOM. 
+
+## Automatisering av ovanstående
+
+Eftersom vi vill att SMS ska dyka upp fortast möjligt kör vi en intensiv cron på den, för användaren sklaff :
+
+```
+PATH=/usr/local/bin:/usr/bin:/bin
+* * * * * /usr/local/bin/smsimport
+* * * * * /usr/local/bin/smsprocess
+```
+
+Det var allt för den här gången.
