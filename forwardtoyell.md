@@ -177,7 +177,8 @@ sklaff@t450s:~$ smsimport -v
 smsimport: using modem /org/freedesktop/ModemManager1/Modem/0
 smsimport: preparing local spool /usr/local/sklaff/db/sms
 smsimport: storing 20260926T233200-2542022341.sms locally
-...
+successfully deleted SMS from modem
+smsimport: deleted /org/freedesktop/ModemManager1/SMS/1 from modem
 ```
 
 Vi är dock inte färdiga här, även om vi kommit rätt långt :). Fortsättning följer.
