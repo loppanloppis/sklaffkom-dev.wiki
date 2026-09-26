@@ -48,7 +48,7 @@ Inputformatet är såhär :
 ```
 SMS received
 Timestamp: 2026-09-03T22:29:40+02
-Sender: +467123456
+Sender: +4673123456
 
 Hej från mobilen
 !s
@@ -84,7 +84,7 @@ lsusb
 mmcli -L
 mmcli -m 0
 ```
-Du kan behöva ersätta 0 med just ditt modemnummer, både ovan och hädanefter. Modemnumret är dessutom **inte stabilt** och kan ändras vid till exempel omstart eller återanslutning av modemet. Därför använder vi senare modemets IMEI som permanent identifierare.
+Du kan behöva ersätta "-m 0" med just ditt modemnummer, både ovan och hädanefter. Modemnumret är dessutom **inte stabilt** och kan ändras vid till exempel omstart eller återanslutning av modemet. Därför använder vi senare modemets IMEI som permanent identifierare.
 
 Om outputen ser vettig ut är vi redo att gå vidare.
 
@@ -136,8 +136,8 @@ not authorized for 'org.freedesktop.ModemManager1.Messaging'
 ```
 Löstes med :
 
-sudo nano /etc/polkit-1/rules.d/50-sklaff-sms.rules
 ```
+sudo nano /etc/polkit-1/rules.d/50-sklaff-sms.rules
 polkit.addRule(function(action, subject) {
     if (action.id == "org.freedesktop.ModemManager1.Messaging" &&
         subject.user == "sklaff") {
