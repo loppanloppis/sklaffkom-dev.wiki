@@ -155,14 +155,14 @@ sudo chmod 750 /usr/local/sklaff/db/sms/{incoming,processed,failed}
 
 ## smsimport + config
 
-Kör sedan "mmcli -m 0" igen och notera imei-nummret.
+Kör sedan "mmcli -m 0" igen och notera imei-numret.
 
 I sklaffkom-repot finns en exempelconfig i etc/smsimport.conf. Kopiera den filen till /usr/local/sklaff/etc/. Editera den och klistra in ditt imei-nummer på rad 7.
 
 ```
 IMEI="863781014456421"
 ```
-I samma katalog hittar du scriptet "smsimport", lägg den bland övriga sklaffkom-executables, lämpligtvis i /usr/local/bin.
+I samma katalog hittar du scriptet "smsimport", lägg den bland övriga sklaffkom-executables, vanligtvis i /usr/local/bin.
 
 Kolla nu att det finns ett sms som ligger i modemet och lurar (annars får du nog skicka ett nytt) :
 
