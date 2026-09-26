@@ -22,7 +22,7 @@ Som vanligt har vi ett gäng antaganden :
 
 * Din sklaffkom-administratör heter sklaff och har gärna sudo-möjligheter. sudo används inte i den dagliga driften, men installationen förutsätter sudo eller root.
 
-* USB-modemet sitter i samma burk som SklaffKOM körs ifrån. Det går även att köra remote från annan maskin, men det täcks just nu inte av denna cheat sheet.
+* USB-modemet sitter i samma burk som SklaffKOM körs ifrån. Det går även att köra remote från annan maskin (så kör jag själv), men detta täcks just nu inte av denna cheat sheet.
 
 * Du jobbar med filerna i det allra senaste repot (commits **a37051a** och **2ec84bd** från 2026-09-27 är särskilt viktiga).
 
