@@ -71,7 +71,7 @@ SMS (4673123456): Testar nya modemet :)
 
 Vi antar att det fungerade fint. Då ska vi får detta att fungera på riktigt.
 
-## nmcli och modemet
+## mmcli och modemet
 
 Plugga in USB-modemet med simkortet i.
 
@@ -82,6 +82,7 @@ lsusb
 mmcli -L
 mmcli -m 0
 ```
+Du kan behöva ersätta 0 med just ditt modemnummer, både ovan och hädanefter. Modemnumret är dessutom **inte stabilt** och kan ändras vid till exempel omstart eller återanslutning av modemet. Därför använder vi senare modemets IMEI som permanent identifierare.
 
 Om outputen ser vettig ut är vi redo att gå vidare.
 
@@ -92,8 +93,7 @@ Byt ut pin=1234 mot din riktiga pinkod, naturligtvis.
 mmcli -m 0
 sudo mmcli -i 0 --pin=1234  
 ```
-Nu, även om pinkoden stämde, så måste vi ändå enable'a modemet :
-
+Om modemet fortfarande är disabled (troligt) måste vi även köra :
 ```
 sudo mmcli -m 0 --enable
 ```
@@ -177,8 +177,7 @@ sklaff@t450s:~$ smsimport -v
 smsimport: using modem /org/freedesktop/ModemManager1/Modem/0
 smsimport: preparing local spool /usr/local/sklaff/db/sms
 smsimport: storing 20260926T233200-2542022341.sms locally
-successfully deleted SMS from modem
-smsimport: deleted /org/freedesktop/ModemManager1/SMS/1 from modem
+...
 ```
 
 Vi är dock inte färdiga här, även om vi kommit rätt långt :). Fortsättning följer.
