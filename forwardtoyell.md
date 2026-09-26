@@ -86,15 +86,24 @@ mmcli -m 0
 ```
 Du kan behöva ersätta "-m 0" med just ditt modemnummer, både ovan och hädanefter. Modemnumret är dessutom **inte stabilt** och kan ändras vid till exempel omstart eller återanslutning av modemet. Därför använder vi senare modemets IMEI som permanent identifierare.
 
+Observera att Modem-, SIM- och SMS-numren är separata index. SIM-numret ser du i outputen från "mmcli -m N", och SMS-numret får du när du listar
+meddelanden.
+
 Om outputen ser vettig ut är vi redo att gå vidare.
 
 Ditt sim-kort är troligtvis låst och behöver låsas upp med pinkoden.
-Byt ut pin=1234 mot din riktiga pinkod, naturligtvis.
+
+I modeminformationen ser du även vilket SIM-objekt som används, exempelvis:
+```
+primary sim path: /org/freedesktop/ModemManager1/SIM/0
+```
+
+Lås isåfall upp det med (_byt ut 1234 mot din riktiga pin-kod, naturligtvis_) :
 
 ```
-mmcli -m 0
 sudo mmcli -i 0 --pin=1234  
 ```
+
 Om modemet fortfarande är disabled (troligt) måste vi även köra :
 
 ```
