@@ -209,7 +209,7 @@ Snyggt jobbat av oss!
 
 Då var det dags för den sista pusselbiten.
 
-I repots /etc-katalog finns även smsprocess. Installera den på vanligt sätt, förslagsvis :
+I repots /etc-katalog finns även det lilla scriptet smsprocess. Installera den på vanligt sätt, förslagsvis :
 
 ```
 sudo cp smsprocess /usr/local/bin
