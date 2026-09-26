@@ -24,7 +24,7 @@ Som vanligt har vi ett gäng antaganden :
 
 * USB-modemet sitter i samma burk som SklaffKOM körs ifrån. Det går även att köra remote från annan maskin, men det täcks just nu inte av denna cheat sheet.
 
-* Du jobbar med filerna i det allra senaste repot (commits a37051a och 2ec84bd från 2026-09-27 är särskilt viktiga).
+* Du jobbar med filerna i det allra senaste repot (commits **a37051a** och **2ec84bd** från 2026-09-27 är särskilt viktiga).
 
 * SklaffKOM ligger i sina standard-kataloger (/usr/local/sklaff och /usr/local/bin).
 
