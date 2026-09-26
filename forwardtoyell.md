@@ -192,7 +192,6 @@ sklaff@t450s:~$ ls -lah /usr/local/sklaff/db/sms/incoming/
 total 16K
 drwxr-x--- 2 sklaff sklaff 4.0K Sep 27 00:01 .
 drwxr-x--- 5 sklaff sklaff 4.0K Sep  3 22:16 ..
--rw-r----- 1 sklaff sklaff   98 Sep  3 22:26 20260903T01405902-3957787949.sms
 -rw-r----- 1 sklaff sklaff   95 Sep 27 00:01 20260926T233200-2542022341.sms
 ```
 Snyggt jobbat av oss!
