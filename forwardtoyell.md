@@ -142,7 +142,7 @@ polkit.addRule(function(action, subject) {
     }
 });
 ```
-Detta fungerar i debian 12 och bör fungera lika bra i nyare RHEL.
+Detta fungerar i Debian 12 och bör fungera lika bra i moderna RHEL/Rocky-system.
 
 ## SklaffKOM's nya SMS-spool
 
