@@ -17,8 +17,17 @@ SMS (4673123456): Hej från mobilen!
 
 (Se) tiden ->
 ```
+## Vi antar...
+Som vanligt har vi ett gäng antaganden : 
 
-**Så låt oss börja!**
+* Din sklaffkom-administratör heter sklaff och har gärna sudo-möjligheter. sudo används inte i den dagliga driften, men installationen förutsätter sudo eller root.
+
+* Du jobbar med filerna i det allra senaste repot (commit a37051a är särskilt viktig).
+
+* SklaffKOM ligger i sina standard-kataloger (/usr/local/sklaff och /usr/local/bin).
+
+**Så, låt oss börja!**
+
 ## forwardtoyell
 
 Byggs separat :
@@ -42,7 +51,6 @@ Sender: +467123456
 Hej från mobilen
 !s
 4673123456
-
 ```
 
 forwardtoyell letar telefonnummer, stoppar vid !s och skickar innehållet som MSG_SMS.
@@ -59,7 +67,6 @@ Detta bör visa :
 SMS (4673123456): Testar nya modemet :)
 
 (Gå till) nästa möte -> 
-
 ```
 
 Vi antar att det fungerade fint. Då ska vi får detta att fungera på riktigt.
