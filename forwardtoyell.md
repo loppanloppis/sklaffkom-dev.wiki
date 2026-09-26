@@ -1,3 +1,5 @@
+## forwardtoyell cheat sheet
+
 Den gamla SMS-funktionen forwardtoyell i SklaffKOM fungerar fortfarande. Verifierat 2026 med Huawei E3276 + Telia 2G + ModemManager.
 
 Kedjan är följande :
