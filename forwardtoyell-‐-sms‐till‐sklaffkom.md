@@ -1,0 +1,175 @@
+# forwardtoyell cheat sheet
+
+Den gamla SMS-funktionen forwardtoyell i SklaffKOM fungerar fortfarande. Verifierat 2026 med Huawei E3276 + Telia 2G + ModemManager.
+
+Kedjan är följande :
+
+```
+SMS -> USB-modem -> mmcli -> smsimport -> /usr/local/sklaff/db/sms/incoming/ -> smsprocess -> forwardtoyell -> MSG_SMS -> SklaffKOM
+```
+
+Resultat :
+
+```
+(Se) tiden ->
+
+SMS (4673123456): Hej från mobilen!
+
+(Se) tiden ->
+```
+## forwardtoyell
+
+Byggs separat :
+```
+make forwardtoyell
+```
+
+Installera exempelvis såhär :
+
+```
+sudo cp forwardtoyell /usr/local/bin/
+```
+
+Inputformatet är såhär :
+
+```
+SMS received
+Timestamp: 2026-09-03T22:29:40+02
+Sender: +467123456
+
+Hej från mobilen
+!s
+4673123456
+
+```
+
+forwardtoyell letar telefonnummer, stoppar vid !s och skickar innehållet som MSG_SMS.
+
+Vi kan göra ett manuellt test av forwardtoyell innan vi går vidare. Se till att du är inloggad i SklaffKOM samtidigt :
+
+```
+printf 'SMS test\n\nTestar nya modemet :)\n!s\n4673123456\n' >/tmp/sms-test
+forwardtoyell /tmp/sms-test
+```
+
+Detta bör visa :  
+```
+SMS (4673123456): Testar nya modemet :)
+
+(Gå till) nästa möte -> 
+
+```
+
+Vi antar att det fungerade fint. Då ska vi får detta att fungera på riktigt.
+
+## nmcli och modemet
+
+Plugga in USB-modemet med simkortet i.
+
+Verifiera med :
+
+```
+lsusb
+mmcli -L
+mmcli -m 0
+```
+
+Om outputen ser vettig ut är vi redo att gå vidare.
+
+Ditt sim-kort är troligtvis låst och behöver låsas upp med pinkoden.
+Byt ut pin=1234 mot din riktiga pinkod, naturligtvis.
+
+```
+mmcli -m 0
+sudo mmcli -i 0 --pin=1234  
+```
+Nu, även om pinkoden stämde, så måste vi ändå enable'a modemet :
+
+```
+sudo mmcli -m 0 --enable
+```
+För våra syften kan det även vara bra att tvinga 2G :
+
+```
+sudo mmcli -m 0 --set-allowed-modes=2g
+```
+
+Då kollar vi hur allt blev med "mmcli -m 0". Vettiga värden är typ :
+
+```
+state: registered
+access tech: edge
+current: allowed: 2g; preferred: none  
+registration: home  
+ ```
+Nuså, nu kan du prova att skicka ett SMS till ditt nya nummer i modemet. Efter en stund, kolla om det kom fram med :  
+  
+```
+mmcli -m 0 --messaging-list-sms
+```
+Du bör se ett SMS i den listan nu. Troligtvis nummer 0. Läs det :  
+  
+```
+mmcli -s 0
+```
+Om det ser bra ut går vi vidare.
+
+## PolicyKit-eländet
+
+Jag fick problem med rättigheterna när hela kalaset kördes i cron. Det gick bra att läsa SMS, men inte att radera efteråt. Såhär såg det ut hos mig:
+
+```
+PolicyKit authorization failed:
+not authorized for 'org.freedesktop.ModemManager1.Messaging'
+```
+Löstes med :
+
+sudo nano /etc/polkit-1/rules.d/50-sklaff-sms.rules
+```
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.ModemManager1.Messaging" &&
+        subject.user == "sklaff") {
+        return polkit.Result.YES;
+    }
+});
+```
+Detta fungerar i debian 12 och bör fungera lika bra i nyare RHEL.
+
+## SklaffKOM's nya SMS-spool
+
+Vi behöver skapa ett gäng mappar :
+```
+sudo mkdir -p /usr/local/sklaff/db/sms/{incoming,processed,failed}
+sudo chown -R sklaff:sklaff /usr/local/sklaff/db/sms
+sudo chmod 750 /usr/local/sklaff/db/sms/{incoming,processed,failed}
+```
+
+## smsimport + config
+
+Kör sedan "mmcli -m 0" igen och notera imei-nummret.
+
+I sklaffkom-repot finns en exempelconfig i etc/smsimport.conf. Kopiera den filen till /usr/local/sklaff/etc/. Editera den och klistra in ditt imei-nummer på rad 7.
+
+```
+IMEI="863781014456421"
+```
+I samma katalog hittar du scriptet "smsimport", lägg den bland övriga sklaffkom-executables, lämpligtvis i /usr/local/bin.
+
+Kolla nu att det finns ett sms som ligger i modemet och lurar, du bör få ungefär följande output (annars får du nog skicka ett nytt sms) :
+
+```
+mmcli -m 0 --messaging-list-sms
+    /org/freedesktop/ModemManager1/SMS/1 (received)
+```
+Då testar vi smsimport med argumentet -v för verbose. Lyckas det ska det se ut ungefär såhär :  
+  
+```
+sklaff@t450s:~$ smsimport -v
+smsimport: using modem /org/freedesktop/ModemManager1/Modem/0
+smsimport: preparing local spool /usr/local/sklaff/db/sms
+smsimport: storing 20260926T233200-2542022341.sms locally
+successfully deleted SMS from modem
+smsimport: deleted /org/freedesktop/ModemManager1/SMS/1 from modem
+```
+
+Vi är dock inte färdiga här. Fortsättning följer.
