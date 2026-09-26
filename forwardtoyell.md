@@ -217,4 +217,4 @@ PATH=/usr/local/bin:/usr/bin:/bin
 * * * * * /usr/local/bin/smsprocess
 ```
 
-Det var allt för den här gången.
+**... och det var allt för den här gången.**
