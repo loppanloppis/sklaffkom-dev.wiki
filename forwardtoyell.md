@@ -157,8 +157,9 @@ I samma katalog hittar du scriptet "smsimport", lägg den bland övriga sklaffko
 
 Kolla nu att det finns ett sms som ligger i modemet och lurar, du bör få ungefär följande output (annars får du nog skicka ett nytt sms) :
 
-```
 mmcli -m 0 --messaging-list-sms
+
+```
     /org/freedesktop/ModemManager1/SMS/1 (received)
 ```
 Då testar vi smsimport med argumentet -v för verbose. Lyckas det ska det se ut ungefär såhär :  
