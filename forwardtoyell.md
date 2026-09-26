@@ -155,13 +155,13 @@ IMEI="863781014456421"
 ```
 I samma katalog hittar du scriptet "smsimport", lägg den bland övriga sklaffkom-executables, lämpligtvis i /usr/local/bin.
 
-Kolla nu att det finns ett sms som ligger i modemet och lurar, du bör få ungefär följande output (annars får du nog skicka ett nytt sms) :
+Kolla nu att det finns ett sms som ligger i modemet och lurar (annars får du nog skicka ett nytt) :
 
+```
 mmcli -m 0 --messaging-list-sms
 ```
-    /org/freedesktop/ModemManager1/SMS/1 (received)
-```
-Då testar vi smsimport med argumentet -v för verbose. Lyckas det ska det se ut ungefär såhär :  
+
+Om det ser ut att finnas ett sms där så kan vi testa "smsimport" med argumentet -v för verbose. Lyckas det ska det se ut ungefär såhär :  
   
 ```
 sklaff@t450s:~$ smsimport -v
@@ -172,4 +172,4 @@ successfully deleted SMS from modem
 smsimport: deleted /org/freedesktop/ModemManager1/SMS/1 from modem
 ```
 
-Vi är dock inte färdiga här. Fortsättning följer.
+Vi är dock inte färdiga här, även om vi kommit rätt långt :). Fortsättning följer.
