@@ -1,4 +1,4 @@
-Working as of 2026-11-21 (SklaffKOM 1.34-dev)
+Working as of 2026-12-21 (SklaffKOM 1.34-dev)
 ## binkd.conf
 
 ```
